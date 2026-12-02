@@ -173,7 +173,9 @@ En PowerShell, `curl` se escribe `curl.exe`. Después, en http://localhost:8080,
 | `npm run setup` dice «no encuentro Docker Compose», o `docker compose` da «Cannot connect to the Docker daemon» | Abrir Docker Desktop, esperar a que termine de iniciar y repetir el comando |
 | `npm run demo:flotas` dice «no pude entrar como …» | Los servicios todavía no terminaron de arrancar: esperar unos segundos y repetirlo. Se puede correr las veces que haga falta |
 | Al pedir un viaje, «No hay servicio en ese origen» con un lugar de la lista | Falta `npm run demo:flotas`: sin él no hay zonas |
-| Un puerto ocupado | Cambiar `WEB_PUERTO` o `POSTGRES_PUERTO_HOST` en el `.env` y repetir `docker compose up -d`. Los puertos 6379, 3001, 3004 y 3005 son fijos: hay que liberar el que esté en uso |
+| El puerto 8080 ocupado | Cambiar `WEB_PUERTO` en el `.env` y repetir `docker compose up -d`. La aplicación queda en ese puerto, y `demo:flotas` y `web:probar` lo leen del `.env` |
+| El puerto 5434 ocupado (`npm run setup` falla al levantar Postgres) | En el `.env`, reemplazar `5434` por un puerto libre en **las siete líneas** donde aparece: `POSTGRES_PUERTO_HOST` y las seis URL de las bases (`DATABASE_URL`, `IDENTITY_DATABASE_URL`, `LOCATION_DATABASE_URL` y sus tres `_TEST`). Después, `npm run setup` de nuevo. Cambiar solo `POSTGRES_PUERTO_HOST` no alcanza: las migraciones, el seed y los tests se conectan con esas URL |
+| El puerto 6379, 3001, 3004 o 3005 ocupado | Son fijos: hay que liberar el que esté en uso |
 | «Pool overlaps with other one on this address space» en `docker compose up` | La red del proxy choca con otra red de Docker. Cambiar `WEB_RED` y `WEB_IP` en el `.env`, por ejemplo a `10.250.78.0/28` y `10.250.78.10` |
 | Algo quedó a medias | `npm run setup` y `npm run demo:flotas` se pueden repetir: no borran datos. Para empezar de cero, `docker compose down -v` y la secuencia de nuevo |
 
