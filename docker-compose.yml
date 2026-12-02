@@ -3,6 +3,9 @@ name: app-viajes
 services:
   postgres:
     image: postgis/postgis:16-3.4
+    # La imagen se publica solo para amd64. En una Mac con Apple Silicon (arm64), Docker Desktop la corre
+    # emulada; declararlo evita que el pull dependa de cómo resuelva la plataforma. En amd64 no cambia nada.
+    platform: linux/amd64
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_dev}
